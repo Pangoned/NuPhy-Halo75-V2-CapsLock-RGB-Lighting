@@ -1,0 +1,1 @@
+# NuPhy-Halo75-V2-Enabling-CAPS-lock-affects-the-lighting-effects-of-the-top-right-light-bar.
