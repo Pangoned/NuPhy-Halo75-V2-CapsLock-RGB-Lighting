@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halo75 V2 · 方案 B 刷机逐步清单</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1c2027; --sub:#5b6472; --line:#e3e7ed;
+    --accent:#2f6fed; --accent-soft:#eaf1ff; --ok:#18794e; --ok-soft:#e6f5ec;
+    --warn:#9a6400; --warn-soft:#fff5dd; --code:#f2f4f8; --shadow:0 1px 3px rgba(20,30,50,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#15181d; --card:#1e2229; --ink:#e9edf3; --sub:#a2acba; --line:#333a45;
+      --accent:#7aa5ff; --accent-soft:#24304a; --ok:#6ccf9b; --ok-soft:#1d3328;
+      --warn:#e8bd6a; --warn-soft:#3a3020; --code:#262c35; --shadow:0 1px 3px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:32px 18px 80px;background:var(--bg);color:var(--ink);
+       font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;}
+  .wrap{max-width:900px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:-.4px}
+  .lead{color:var(--sub);margin:0 0 20px;font-size:14px}
+  .top{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+       box-shadow:var(--shadow);margin-bottom:14px}
+  .now{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;flex-wrap:wrap}
+  .pill{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;
+        padding:2px 11px;font-size:12px;font-weight:600}
+  .pill.ok{background:var(--ok-soft);color:var(--ok)}
+  .pill.warn{background:var(--warn-soft);color:var(--warn)}
+  .bar{height:7px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:14px}
+  .bar>i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
+  .bartext{font-size:12px;color:var(--sub);margin-top:6px}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:14px;
+        font-size:13px;color:var(--sub)}
+  .meta b{color:var(--ink);font-weight:600}
+
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;
+          padding:20px 22px;margin:14px 0;box-shadow:var(--shadow)}
+  h2{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+  .num{width:28px;height:28px;flex:0 0 28px;border-radius:9px;background:var(--accent-soft);
+       color:var(--accent);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .desc{color:var(--sub);font-size:13.5px;margin:0 0 14px}
+  .done-list{list-style:none;padding:0;margin:0;font-size:14px}
+  .done-list li{padding:6px 0 6px 22px;position:relative;border-bottom:1px dashed var(--line)}
+  .done-list li:last-child{border:0}
+  .done-list li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+  .done-list code{font-size:12.5px}
+
+  .step{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+  .step:first-of-type{border-top:0}
+  .step input{width:19px;height:19px;flex:0 0 19px;margin-top:4px;accent-color:var(--accent);cursor:pointer}
+  .step .body{flex:1;min-width:0}
+  .step label{font-weight:600;cursor:pointer;display:block}
+  .step p{margin:4px 0 0;color:var(--sub);font-size:13.5px}
+  .step.is-done label{text-decoration:line-through;opacity:.55}
+  .step.is-done p{opacity:.55}
+  .chk{margin-top:8px;background:var(--ok-soft);color:var(--ok);border-left:3px solid var(--ok);
+       border-radius:0 7px 7px 0;padding:7px 11px;font-size:13px}
+  .chk b{font-weight:700}
+  pre{position:relative;background:var(--code);border:1px solid var(--line);border-radius:8px;
+      padding:11px 44px 11px 13px;margin:9px 0 0;overflow-x:auto;font-size:12.5px;line-height:1.6;
+      font-family:ui-monospace,Consolas,"Cascadia Code",monospace;white-space:pre}
+  .cp{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:var(--card);
+      color:var(--sub);border-radius:6px;font-size:11px;padding:2px 7px;cursor:pointer}
+  .cp:hover{color:var(--accent);border-color:var(--accent)}
+  .note{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:10px 13px;
+        font-size:13px;margin-top:12px}
+  .note b{font-weight:700}
+  .links{font-size:13px;color:var(--sub);margin-top:10px}
+  a{color:var(--accent)}
+  .foot{color:var(--sub);font-size:12.5px;text-align:center;margin-top:26px;line-height:1.9}
+  .reset{background:none;border:1px solid var(--line);color:var(--sub);border-radius:7px;
+         padding:4px 10px;font-size:12px;cursor:pointer;float:right}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Halo75 V2 · 方案 B 刷机清单</h1>
+  <div class="lead">目标：按下 CAPS → 键盘周围 45 颗氛围灯全灭，83 颗键位灯照常；再按 CAPS → 氛围灯自动恢复。</div>
+
+  <div class="top">
+    <div class="now">
+      <span class="pill">当前：第 1 步 装工具链</span>
+      <span>下面的方框可以勾，进度会自动存着，关掉网页再打开也不会丢。</span>
+      <button class="reset" onclick="resetAll()">清空勾选</button>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="bartext" id="barText">0 / 0 项已完成</div>
+    <div class="meta">
+      <div>工作目录 <b>C:\Users\nuoyun111\WorkBuddy\瞎搞\NuPhy-Halo75V2</b></div>
+      <div>原厂版本 <b>v2.1.5</b>（2026）</div>
+      <div>主控 <b>STM32F072</b> · bootloader <b>stm32-dfu</b></div>
+      <div>DFU VID/PID <b>0483:DF11</b></div>
+    </div>
+  </div>
+
+  <section>
+    <h2><span class="num">0</span> 我已经替你做好的</h2>
+    <p class="desc">这几项不用你动手，纯文件准备，没有碰键盘、没有运行任何升级程序、没有刷写。</p>
+    <ul class="done-list">
+      <li><code>02_固件成品\halo75v2_caps_white_side.bin</code> —— 定制固件，67,192 B，SHA1 <code>009ab30f…81ea</code>，已成功烧录验证</li>
+      <li><code>02_固件成品\原厂回滚_v2.1.5.bin</code> —— 原厂固件回滚备份，73,276 B，SHA1 <code>ae4e3057…bf6a</code>，与官网标注逐字节一致</li>
+      <li><code>01_固件源码\build_caps_white.sh</code> —— 一键编译脚本：校验子模块与补丁在位 → make → 产物输出到 02_固件成品</li>
+      <li><code>03_烧录工具\check_firmware.py</code> —— 编译后自检：比大小、SHA1、向量表、熵</li>
+      <li><code>03_烧录工具\check_dfu_device.bat</code> —— 进 DFU 后双击，检查 Windows 有没有认到 <code>0483:DF11</code></li>
+      <li>补丁本体：<code>01_固件源码\qmk_firmware-nuphy-keyboards\keyboards\nuphy\halo75_v2\ansi\side.c</code> 第 388/393 行（set_left_rgb 改白色）</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">1</span> 装工具链 <span class="pill">需要你动手</span></h2>
+    <p class="desc">只装一次，装完以后一劳永逸。这台机器目前没有 QMK MSYS、make、arm-none-eabi-gcc、dfu-util，所以编译这步必须先把环境补齐。</p>
+
+    <div class="step"><input type="checkbox" id="s1a"><div class="body">
+      <label for="s1a">1.1 下载并双击安装 QMK MSYS</label>
+      <p>安装包放在 <code>installers\QMK_MSYS.exe</code>（约 600 MB，官方 1.12.0）。如果还没下好，可以在这个目录跑下载器，或者直接用浏览器打开官方链接。</p>
+      <pre>python download_installers.py msys --threads 12<button class="cp">复制</button></pre>
+      <div class="links">官方直链：<a href="https://github.com/qmk/qmk_distro_msys/releases/latest">qmk_distro_msys/releases/latest</a> · 备用入口 <a href="https://msys.qmk.fm/">msys.qmk.fm</a></div>
+    </div></div>
+
+    <div class="step"><input type="checkbox" id="s1b"><div class="body">
+      <label for="s1b">1.2 打开「QMK MSYS」终端，跑 qmk setup</label>
+      <p>注意是开始菜单里那个 <b>QMK MSYS</b>，不是普通的 Git Bash 或 MSYS。一路按 <code>y</code> 就行，它会自动 clone 仓库、装 CLI、拉子模块、顺带装 Windows 刷机驱动。第一次会比较慢。</p>
+      <pre>qmk setup<button class="cp">复制</button></pre>
+      <div class="chk"><b>检查点：</b>跑 <code>qmk --version</code> 有版本号输出，且 <code>~/qmk_firmware</code> 目录存在、里面有 <code>keyboards\</code> 和 <code>quantum\</code>。这一步没过别往下走。</div>
+    </div></div>
+
+    <div class="step"><input type="checkbox" id="s1c"><div class="body">
+      <label for="s1c">1.3 装 QMK Toolbox</label>
+      <p><code>installers\qmk_toolbox.exe</code>（约 154 MB，官方 0.3.4）。手册里写的 0.2.2 是老版本，能用但没必要。</p>
+      <pre>python download_installers.py toolbox --threads 12<button class="cp">复制</button></pre>
+      <div class="links">官方直链：<a href="https://github.com/qmk/qmk_toolbox/releases/latest">qmk_toolbox/releases/latest</a></div>
+    </div></div>
+
+    <div class="step"><input type="checkbox" id="s1d"><div class="body">
+      <label for="s1d">1.4 确认 DFU 驱动（可选但建议）</label>
+      <p>正常情况下 <code>qmk setup</code> 已经装好。保险起见，打开 Toolbox 后点菜单里的 <b>Tools → Install Drivers</b>。以后进 DFU 认不到设备时，再用 Zadig 选「STM32 BOOTLOADER」装 <b>WinUSB</b>。</p>
+    </div></div>
+
+    <div class="note"><b>关于下载速度：</b>这台机器访问 GitHub Release 单连接被限速到 20~40 KB/s，所以才给了分段下载器。要是你用浏览器或下载工具更快，直接用浏览器下也完全可以，只要文件放进 <code>installers\</code> 就行。</div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span> 先拿原厂固件试刷一遍 <span class="pill ok">强烈建议 · 零风险</span></h2>
+    <p class="desc">这一步刷的就是原厂 v2.1.5 本身，刷完键盘跟现在一模一样。目的是把「进 DFU → 驱动 → Toolbox → Flash」这条通道完整验证一遍。万一手法或驱动有问题，失败的是原厂固件，代价小得多。</p>
+
+    <div class="step"><input type="checkbox" id="s2a"><div class="body">
+      <label for="s2a">2.1 键盘拨到有线模式，关掉无线，然后 <u>拔掉 USB 线</u></label>
+      <p>顺序别反：必须先离线再进 DFU。拨到有线、关无线开关，线先拔下来。</p>
+    </div></div>
+
+    <div class="step"><input type="checkbox" id="s2b"><div class="body">
+      <label for="s2b">2.2 Toolbox 左上角 Open 选 original_v2.1.5_rollback.bin</label>
+      <p>选完看一眼文件名和大小（73,276 B），别选错成别的 .bin。</p>
+    </div></div>
+
+    <div class="step"><input type="checkbox" id="s2c"><div class="body">
+      <label for="s2c">2.3 按住左上角 ESC 不放，同时插入 USB 线</label>
+      <p>等到 Toolbox 控制台出现<b>黄色字</b>（识别到 <code>STM32 BOOTLOADER</code>）才松手。也可以双击 <code>check_dfu_device.bat</code> 确认 Windows 认到了 <code>0483:DF11</code>。</p>
+    </div></div>
+
+    <div class="step"><input type="checkbox" id="s2d"><div class="body">
+      <label for="s2d">2.4 点 Flash，等控制台出现 Flash Complete</label>
+      <p>整个过程别断电、别拔线、别拨模式开关。</p>
+      <div class="chk"><b>检查点：</b>显示 <code>Flash Complete</code>，键盘拔插后能正常打字，VIA 能连上。做到这一步，说明刷机通道完全没问题。</div>
+    </div></div>
+
+    <div class="step"><input type="checkbox" id="s2e"><div class="body">
+      <label for="s2e">2.5（只在卡住时看）识别不到设备怎么排查</label>
+      <p>① 确认是 <code>0483:DF11</code> 的 WinUSB 驱动，设备管理器里不该带黄色感叹号；② 重新插拔、重启 Toolbox；③ 换一根<b>能传数据</b>的 USB 线、插主板后置口；④ ESC 不好使就<b>拔掉 CAPS 键帽，按住下面那颗小物理 BOOT 键再插线</b>（fork README 里的第二套进法）。STM32F072 的 bootloader 在 ROM 里，擦不掉，不会真变砖。</p>
+    </div></div>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span> 编译出方案 B 的固件</h2>
+    <p class="desc">补丁不是能直接刷的文件，得先编译成 .bin。脚本会自动切到社区 fork 的分支、补子模块、把补丁写进 keymaps/via、把两处原厂 Caps 侧灯指示改成 OFF，然后编译。<b>脚本只产出文件，不碰键盘。</b></p>
+
+    <div class="step"><input type="checkbox" id="s3a"><div class="body">
+      <label for="s3a">3.1 在 QMK MSYS 终端里跑一键脚本</label>
+      <pre>bash /c/Users/nuoyun111/WorkBuddy/瞎搞/NuPhy-Halo75V2/build_caps_white.sh<button class="cp">复制</button></pre>
+      <p>第一次要拉分支和子模块，可能十几分钟。看到 <code>编译成功</code> 和 SHA1 就对了。</p>
+      <div class="chk"><b>检查点：</b>目录里多出 <code>halo75v2_caps_ambient_off.bin</code>，大小应该在 70~80 KB 量级。</div>
+    </div></div>
+
+    <div class="step"><input type="checkbox" id="s3b"><div class="body">
+      <label for="s3b">3.2 跑自检，确认新固件长得像能刷的镜像</label>
+      <pre>python check_firmware.py original_v2.1.5_rollback.bin halo75v2_caps_ambient_off.bin<button class="cp">复制</button></pre>
+      <p>两份的 <b>SHA1 必须不一样</b>（一样说明 make 用了缓存，跑一次 <code>make clean</code> 重编）；新文件的栈指针应在 <code>0x20000xxx</code>、复位向量在 <code>0x08000xxx</code>。</p>
+    </div></div>
+
+    <div class="step"><input type="checkbox" id="s3c"><div class="body">
+      <label for="s3c">3.3 报错就把日志贴给我</label>
+      <p>大概率是子模块没拉全、include 路径，或者网络抖动，我改脚本就行，不用自己硬啃。</p>
+    </div></div>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span> 刷入方案 B 并验证灯效</h2>
+    <p class="desc">手法跟第 2 步完全一样，只是把 Open 的文件换成新编译出来的那份。</p>
+
+    <div class="step"><input type="checkbox" id="s4a"><div class="body">
+      <label for="s4a">4.1 拨有线 → 关无线 → 拔线 → Open 选 halo75v2_caps_ambient_off.bin</label>
+      <p>再核对一次文件名，别把回滚备份又刷一遍。</p>
+    </div></div>
+
+    <div class="step"><input type="checkbox" id="s4b"><div class="body">
+      <label for="s4b">4.2 按住 ESC 插线 → 黄色提示 → Flash → 等 Flash Complete</label>
+      <p>同样别断电、别拔线。</p>
+    </div></div>
+
+    <div class="step"><input type="checkbox" id="s4c"><div class="body">
+      <label for="s4c">4.3 验证三个效果</label>
+      <p>① 随便敲几个字，键位灯、VIA 灯效、按键反馈都照常；② 按一下 CAPS，键盘周围氛围灯全灭，键位灯不变；③ 再按一下 CAPS，氛围灯恢复成原来的效果。</p>
+      <div class="chk"><b>检查点：</b>三条都对上就成功了。如果氛围灯偶尔闪一下，说明 NuPhy 的侧灯状态机在异步写同一个 buffer，补丁注释里给了 <code>side_led_show()</code> 开头短路的彻底版，照着加一段就好。</div>
+    </div></div>
+
+    <div class="step"><input type="checkbox" id="s4d"><div class="body">
+      <label for="s4d">4.4 VIA 里重新导入配置</label>
+      <p>刷完键位和灯效设置可能丢。Design tab → Load 导入 <code>nuphy-halo75-v2-via.json</code>，再把 <code>letmedrive-NuPhy-Halo75-2026-11-14.json</code> 那份快照 Load 回去当还原点。</p>
+    </div></div>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span> 收尾 / 后悔了怎么回来</h2>
+    <div class="step"><input type="checkbox" id="s5a"><div class="body">
+      <label for="s5a">5.1 不满意就重刷回滚备份</label>
+      <p>还是同一套手法，Open 选 <code>original_v2.1.5_rollback.bin</code>，刷完就完整回到原厂 v2.1.5。</p>
+    </div></div>
+    <div class="step"><input type="checkbox" id="s5b"><div class="body">
+      <label for="s5b">5.2 告诉我你主要用有线还是 2.4G / 蓝牙</label>
+      <p>无线模式下 Caps 状态不来自主机，是 RF 芯片同步的 <code>rf_led &amp; 0x02</code>。默认补丁只走 <code>host_keyboard_led_state()</code>，如果你平时用无线，脚本里留的 <code>CAPS_AMBIENT_WIRELESS</code> 开关要打开再重编一次，否则灯效很可能压根不触发。</p>
+    </div></div>
+    <div class="note"><b>刷之前请认这三件事：</b>① 这是换成第三方 CFW（官方开源源码只到 v1.0.4 / 2024-12，你手上原厂是 v2.1.5 / 2026），不是给原厂打个补丁；② 官方强调主固件 / RF / 接收器三项配套，这次<b>只刷主固件</b>，另两个带 ECDSA 签名的包完全不动；③ 建议先在有线模式把灯效验证好，再切 2.4G / 蓝牙试无线配合。</div>
+  </section>
+
+  <div class="foot">
+    勾选状态保存在本机浏览器，不会上传 · 全程原文件只读，未执行任何升级程序、未刷写<br>
+    文件都在 <code>C:\Users\nuoyun111\WorkBuddy\瞎搞\NuPhy-Halo75V2</code>
+  </div>
+</div>
+
+<script>
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step input[type=checkbox]'));
+  var KEY = 'halo75v2_capslight_checklist_v1';
+  function load(){
+    try{
+      var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+      boxes.forEach(function(b){ b.checked = !!saved[b.id]; });
+    }catch(e){}
+    render();
+  }
+  function render(){
+    var n = boxes.filter(function(b){return b.checked;}).length;
+    document.getElementById('barFill').style.width = (n/boxes.length*100).toFixed(1)+'%';
+    document.getElementById('barText').textContent = n+' / '+boxes.length+' 项已完成';
+    boxes.forEach(function(b){
+      b.closest('.step').classList.toggle('is-done', b.checked);
+    });
+  }
+  boxes.forEach(function(b){
+    b.addEventListener('change', function(){
+      var saved = {};
+      boxes.forEach(function(x){ if(x.checked) saved[x.id]=1; });
+      localStorage.setItem(KEY, JSON.stringify(saved));
+      render();
+    });
+  });
+  function resetAll(){
+    localStorage.removeItem(KEY);
+    boxes.forEach(function(b){b.checked=false;});
+    render();
+  }
+  document.querySelectorAll('.cp').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var t = btn.parentElement.textContent.replace(/复制$/,'').trim();
+      navigator.clipboard.writeText(t).then(function(){
+        var old=btn.textContent; btn.textContent='已复制';
+        setTimeout(function(){btn.textContent=old;},1200);
+      });
+    });
+  });
+  load();
+</script>
+</body>
+</html>
