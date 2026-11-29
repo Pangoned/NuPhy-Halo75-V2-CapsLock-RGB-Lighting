@@ -1,5 +1,6 @@
-# 超过 GitHub 100 MB 单文件限制的安装包，改用官方下载链接
+# 体积较大的安装包，改用官方下载链接
 qmk_toolbox_complete.exe
+via-3.0.0-win.exe
 
 # 系统 / 编辑器临时文件
 .DS_Store

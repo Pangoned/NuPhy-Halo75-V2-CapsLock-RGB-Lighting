@@ -45,3 +45,5 @@
 ## 关于大文件
 
 QMK Toolbox 安装包（约 153.6 MiB）超过 GitHub 单文件 100 MB 的限制，因此**不在本仓库内**。请从官方 Releases 下载：[qmk/qmk_toolbox/releases/latest](https://github.com/qmk/qmk_toolbox/releases/latest)。
+
+VIA 3.0 的 Windows 安装包（`via-3.0.0-win.exe`，约 67 MB）同样**未收录**。请从官方 [VIA Releases](https://github.com/the-via/releases/releases) 下载，或者直接用网页版配置器 [usevia.app](https://usevia.app/)。恢复键位和灯效只需要 `05_VIA配置_VIA Config/` 里的 JSON 备份就够。

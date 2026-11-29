@@ -44,7 +44,7 @@ NuPhy Halo75 V2 固件定制项目 — 备份说明
     ├─ 01_MCU_STM32F072_QMK_v2.1.5.bin    主控固件 v2.1.5（73,276 B）
     ├─ 02_RF_nRF52832_app.bin/.dat/manifest  RF 固件（含 ECDSA 签名，不可自制）
     └─ 03_Dongle_nRF52820_*.bin/.dat/.zip/manifest  接收器固件
-  02_NuPhy官方资料\               中英文说明书、QMK&VIA 手册、教学视频、VIA 3.0 安装包
+  02_NuPhy官方资料\               中英文说明书、QMK&VIA 手册、教学视频（VIA 安装包未收录，见官方 Releases）
   03_源码zip\                     干净未打补丁的原始源码 zip 4,968,597 B
                                   SHA1 d83ad8636733…（可完整还原源码树）
   备份说明.txt                    本文件

@@ -45,3 +45,5 @@ Both images share the same vector table: SP `0x20000400`, Reset `0x08000191`.
 ## Large files
 
 The QMK Toolbox installer (~153.6 MiB) exceeds GitHub's 100 MB per-file limit and is **not** included in this repository. Download it from the official [QMK Toolbox Releases](https://github.com/qmk/qmk_toolbox/releases/latest) page.
+
+The VIA 3.0 Windows installer (`via-3.0.0-win.exe`, ~67 MB) is also **not** included. Get it from the official [VIA Releases](https://github.com/the-via/releases/releases) page, or use the web configurator at [usevia.app](https://usevia.app/). The VIA configuration JSON backups in `05_VIA配置_VIA Config/` are all you need to restore keymaps and lighting.
