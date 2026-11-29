@@ -16,5 +16,5 @@
 用法示例：
 
 ```bash
-python check_firmware.py ../02_固件成品/halo75v2_caps_white_side.bin
+python check_firmware.py ../02_固件成品_Firmware Builds/halo75v2_caps_white_side.bin
 ```

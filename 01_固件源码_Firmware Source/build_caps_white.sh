@@ -12,24 +12,26 @@
 #   keyboards/nuphy/halo75_v2/ansi/side.c  第 388/393 行
 #   set_left_rgb(colour_lib[4]...) -> set_left_rgb(0xff, 0xff, 0xff)
 #
-# 运行（QMK MSYS 终端）：
-#   bash "/c/Users/nuoyun111/WorkBuddy/瞎搞/NuPhy-Halo75V2/01_固件源码/build_caps_white.sh"
+# 运行（QMK MSYS 终端）：在仓库根目录执行
+#   bash "01_固件源码_Firmware Source/build_caps_white.sh"
+# 所有路径按脚本自身位置自动解析，clone 到任何目录都能直接用。
 # ============================================================================
 set -euo pipefail
 
-FLASH_DIR="/c/Users/nuoyun111/WorkBuddy/瞎搞/NuPhy-Halo75V2"
-QMK_HOME="${QMK_HOME:-$FLASH_DIR/01_固件源码/qmk_firmware-nuphy-keyboards}"
-OUT_DIR="$FLASH_DIR/02_固件成品"
-TOOL_DIR="$FLASH_DIR/03_烧录工具"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+FLASH_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+QMK_HOME="${QMK_HOME:-$SCRIPT_DIR/qmk_firmware-nuphy-keyboards}"
+OUT_DIR="$FLASH_DIR/02_固件成品_Firmware Builds"
+TOOL_DIR="$FLASH_DIR/03_烧录工具_Flashing Tools"
 KB="nuphy/halo75_v2/ansi"
 KM="via"
 OUT_NAME="halo75v2_caps_white_side.bin"
 
 # ---- 环境兜底：在 QMK MSYS 里跑则原样；从别的 shell 调则补 PATH/HOME ----
 if [ -z "${HOME:-}" ] || [ ! -d "$HOME" ]; then
-    export HOME=/c/Users/nuoyun111
+    export HOME="$FLASH_DIR"
 fi
-export USERPROFILE="${USERPROFILE:-C:\\Users\\nuoyun111}"
+export USERPROFILE="${USERPROFILE:-$HOME}"
 if ! command -v make >/dev/null 2>&1; then
     export PATH="/usr/local/bin:/usr/bin:/opt/qmk/bin:/mingw64/bin:$PATH"
 fi
@@ -101,4 +103,4 @@ echo " 自检:  python \"$TOOL_DIR/check_firmware.py\" \\"
 echo "        \"$OUT_DIR/原厂回滚_v2.1.5.bin\" \\"
 echo "        \"$OUT_DIR/$OUT_NAME\""
 echo " 刷机:  拨有线 -> 拔线 -> 按住 ESC 插线 -> QMK Toolbox 出现 DFU -> Flash"
-echo " 详见:  $FLASH_DIR/04_文档/完整流程.md"
+echo " 详见:  $FLASH_DIR/04_文档_Documentation/完整流程.md"

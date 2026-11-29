@@ -13,33 +13,33 @@ NuPhy Halo75 V2 固件定制项目 — 备份说明
 ------------------------------------------------------------------------
 一、目录结构（NuPhy-Halo75V2\ 下）
 ------------------------------------------------------------------------
-01_固件源码\
+01_固件源码_Firmware Source\
   qmk_firmware-nuphy-keyboards\   QMK 源码树（官方 nuphy-src，分支 nuphy-keyboards，
                                   commit f1856912, 2025-10-13），9,715 文件 / 410MB
                                   ※ side.c 第 388/393 行已打补丁
                                   ※ lib/chibios + lib/printf + lib/lufa 三个子模块已齐
   build_caps_white.sh             一键编译脚本（校验子模块+补丁 → make → 输出到 02）
 
-02_固件成品\
+02_固件成品_Firmware Builds\
   halo75v2_caps_white_side.bin    定制固件 67,192 B
                                   SHA1 009ab30fadafc0015d654cbb0932872a80bc81ea
   原厂回滚_v2.1.5.bin             官方 v2.1.5 原厂固件 73,276 B
                                   SHA1 ae4e30576b6f669400a660b64613e7c3f73fbf6a
 
-03_烧录工具\
+03_烧录工具_Flashing Tools\
   qmk_toolbox_complete.exe        QMK Toolbox 安装包 161,079,626 B（未收录，超过 GitHub 100 MB 限制）
   check_dfu_device.bat            检查 0483:DF11 DFU 设备
   check_firmware.py               固件自检（大小/SHA1/向量表/熵）
 
-04_文档\
+04_文档_Documentation\
   完整流程.md                     从直链下载到烧录的完整流程（10 章）
   使用说明.txt                    一页操作卡
   刷机步骤清单.html               可勾选 18 项清单
   编译日志_2026-11-15.log         成功编译的原始 make 输出
 
-05_VIA配置\                       原 VIA 配置 json（键盘定义 + 用户布局）
+05_VIA配置_VIA Config\                       原 VIA 配置 json（键盘定义 + 用户布局）
 
-06_原厂资料\                      本文件所在
+06_原厂资料_Stock Materials\                      本文件所在
   01_原厂固件_解包\               官方 OTA 包解出的 8 个文件（原始固件权威副本）
     ├─ 01_MCU_STM32F072_QMK_v2.1.5.bin    主控固件 v2.1.5（73,276 B）
     ├─ 02_RF_nRF52832_app.bin/.dat/manifest  RF 固件（含 ECDSA 签名，不可自制）
@@ -60,12 +60,12 @@ NuPhy Halo75 V2 固件定制项目 — 备份说明
 ------------------------------------------------------------------------
 三、恢复 / 重建方法
 ------------------------------------------------------------------------
-1. 重新烧录：见 04_文档\使用说明.txt（只需 02 + 03，不需要 QMK MSYS）
+1. 重新烧录：见 04_文档_Documentation\使用说明.txt（只需 02 + 03，不需要 QMK MSYS）
 2. 重新编译：需先安装 QMK MSYS（本机 2026-11-15 已卸载），然后运行
-   01_固件源码\build_caps_white.sh
-3. 从零还原源码：解压 06_原厂资料\03_源码zip\qmk_firmware-nuphy-keyboards.zip，
-   再补三个子模块（SHA 见 04_文档\完整流程.md 第 2 章），然后打补丁
-4. 刷回原厂：用 02_固件成品\原厂回滚_v2.1.5.bin
+   01_固件源码_Firmware Source\build_caps_white.sh
+3. 从零还原源码：解压 06_原厂资料_Stock Materials\03_源码zip\qmk_firmware-nuphy-keyboards.zip，
+   再补三个子模块（SHA 见 04_文档_Documentation\完整流程.md 第 2 章），然后打补丁
+4. 刷回原厂：用 02_固件成品_Firmware Builds\原厂回滚_v2.1.5.bin
 5. 改白色亮度：改 side.c 第 388/393 行 set_left_rgb(0xff, 0xff, 0xff) 后重编
 
 ------------------------------------------------------------------------

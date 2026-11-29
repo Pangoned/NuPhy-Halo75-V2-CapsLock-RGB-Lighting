@@ -1,39 +1,39 @@
 Halo75 V2 烧录说明（一页操作卡）
 ========================================
 
-整理后的目录结构（本文件在 04_文档\ 里，路径都相对 NuPhy-Halo75V2\）
+整理后的目录结构（本文件在 04_文档_Documentation\ 里，路径都相对 NuPhy-Halo75V2\）
 
-01_固件源码\        源码备份（含 chibios/printf/lufa 子模块，补丁已应用）+ 编译脚本
-02_固件成品\        两个 bin：定制固件 / 原厂回滚
-03_烧录工具\        QMK Toolbox + DFU 检测 + 固件自检
-04_文档\            本文件、完整流程.md、刷机清单、编译日志
-05_VIA配置\         原 VIA 按键/灯效配置备份
-06_原厂资料\        原厂固件解包、官方说明书、干净源码 zip
+01_固件源码_Firmware Source\        源码备份（含 chibios/printf/lufa 子模块，补丁已应用）+ 编译脚本
+02_固件成品_Firmware Builds\        两个 bin：定制固件 / 原厂回滚
+03_烧录工具_Flashing Tools\        QMK Toolbox + DFU 检测 + 固件自检
+04_文档_Documentation\            本文件、完整流程.md、刷机清单、编译日志
+05_VIA配置_VIA Config\         原 VIA 按键/灯效配置备份
+06_原厂资料_Stock Materials\        原厂固件解包、官方说明书、干净源码 zip
 
 两个固件
 --------
-02_固件成品\halo75v2_caps_white_side.bin   定制固件（本次刷的就是它）
+02_固件成品_Firmware Builds\halo75v2_caps_white_side.bin   定制固件（本次刷的就是它）
     效果：Caps 锁定时左上角 5 颗氛围灯条白色常亮，解锁自动恢复；
           其余所有灯效、CAPS 键自身灯光与原厂完全一致。
     SHA1: 009ab30fadafc0015d654cbb0932872a80bc81ea
 
-02_固件成品\原厂回滚_v2.1.5.bin             官方 v2.1.5（不满意时刷回原厂）
+02_固件成品_Firmware Builds\原厂回滚_v2.1.5.bin             官方 v2.1.5（不满意时刷回原厂）
     SHA1: ae4e30576b6f669400a660b64613e7c3f73fbf6a（与 NuPhy 官网一致）
 
 刷机步骤（4 步）
 --------
 1. 键盘拨到【有线模式】
 2. 拔线 -> 按住 ESC 不放 -> 插线，等出现 STM32 BOOTLOADER
-   （双击 03_烧录工具\check_dfu_device.bat 可确认；备用物理 BOOT 键在 CAPS 键帽下）
+   （双击 03_烧录工具_Flashing Tools\check_dfu_device.bat 可确认；备用物理 BOOT 键在 CAPS 键帽下）
 3. 打开 QMK Toolbox（从 https://github.com/qmk/qmk_toolbox/releases/latest 下载，安装包未收录进仓库）：
-   - File -> Open 选 02_固件成品\halo75v2_caps_white_side.bin
+   - File -> Open 选 02_固件成品_Firmware Builds\halo75v2_caps_white_side.bin
    - 地址自动识别 0x08000000，不用手填
    - 点 Flash，等待完成
 4. 刷完拔线重插，键盘即用；Caps 锁定时看左上 5 颗灯是否变白
 
 回滚
 --------
-同样步骤，改选 02_固件成品\原厂回滚_v2.1.5.bin。
+同样步骤，改选 02_固件成品_Firmware Builds\原厂回滚_v2.1.5.bin。
 
 注意事项
 --------
@@ -42,7 +42,7 @@ Halo75 V2 烧录说明（一页操作卡）
   进度条长时间停住是正常的
 - 如果刷到一半中断导致键盘失联：按住 CAPS 键帽下的物理 BOOT 小键插线，
   强制进 DFU 重刷即可，STM32 不会刷成砖
-- 想改白色亮度：改 01_固件源码\qmk_firmware-nuphy-keyboards\keyboards\nuphy\
+- 想改白色亮度：改 01_固件源码_Firmware Source\qmk_firmware-nuphy-keyboards\keyboards\nuphy\
   halo75_v2\ansi\side.c 里两处 set_left_rgb(0xff,0xff,0xff)，然后重跑
-  01_固件源码\build_caps_white.sh（需先装 QMK MSYS，本机当前已卸载）
+  01_固件源码_Firmware Source\build_caps_white.sh（需先装 QMK MSYS，本机当前已卸载）
 - 用 VIA.exe 改灯效/键位不会覆盖本固件改动，只有刷固件才会

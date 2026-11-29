@@ -1,43 +1,47 @@
-# NuPhy Halo75 V2 — Caps Lock 氛围灯增强固件
+English | [简体中文](README_zh.md)
 
-> Caps Lock 锁定时侧边氛围灯条白色常亮，解锁后自动恢复；其余一切保持原厂行为。固件已实际烧录并验证通过。
+# NuPhy Halo75 V2 — Caps Lock Lighting Mod
 
-## 快速开始：烧录固件
+> When Caps Lock is on, the side ambient light bar stays solid white; turn it off and the original lighting automatically returns. Everything else behaves exactly like stock. The firmware has been flashed and verified on real hardware.
 
-1. 下载 [QMK Toolbox](https://github.com/qmk/qmk_toolbox/releases/latest)，Windows 下选 `qmk_toolbox.exe`（便携版）或 `qmk_toolbox_install.exe`（安装版）。
-2. 键盘进入 DFU 模式：按住 `ESC` 插入数据线（有线模式）。
-3. 在 QMK Toolbox 中打开 `02_固件成品/halo75v2_caps_white_side.bin`，点击 Flash。
-4. 想恢复原厂，改刷 `02_固件成品/原厂回滚_v2.1.5.bin`。
+**Keywords:** NuPhy Halo75 V2, QMK firmware, Caps Lock, RGB light bar, side lighting, custom firmware, VIA, STM32F072, DFU, keyboard mod
 
-更细的步骤、逐项勾清单和常见问题，见 `04_文档/使用说明.txt`、`04_文档/刷机步骤清单.html` 和 `04_文档/完整流程.md`。
+## Quick start — flash the firmware
 
-## 目录结构
+1. Download [QMK Toolbox](https://github.com/qmk/qmk_toolbox/releases/latest). On Windows pick `qmk_toolbox.exe` (portable) or `qmk_toolbox_install.exe` (installer).
+2. Put the keyboard into DFU mode: hold `ESC` while plugging in a wired USB cable.
+3. Open `02_固件成品_Firmware Builds/halo75v2_caps_white_side.bin` in QMK Toolbox and click **Flash**.
+4. To go back to stock, flash `02_固件成品_Firmware Builds/原厂回滚_v2.1.5.bin` instead.
 
-| 目录 | 内容 |
+For step-by-step instructions, a printable checklist, and troubleshooting, see `04_文档_Documentation/使用说明.txt`, `04_文档_Documentation/刷机步骤清单.html`, and `04_文档_Documentation/完整流程.md`.
+
+## Repository layout
+
+| Folder | Contents |
 |---|---|
-| `01_固件源码/` | QMK 源码树（含 3 个子模块，补丁已应用）+ 一键编译脚本 `build_caps_white.sh`。不含任何 exe。 |
-| `02_固件成品/` | 定制版固件 + 原厂回滚固件。 |
-| `03_烧录工具/` | DFU 检测脚本、固件自检脚本；QMK Toolbox 请从官方下载，见该目录 README。 |
-| `04_文档/` | 完整流程（10 章）、使用说明、刷机清单、编译日志。 |
-| `05_VIA配置/` | 原 VIA 按键与灯效配置备份。 |
-| `06_原厂资料/` | 原厂固件解包（MCU / RF / Dongle）、NuPhy 官方说明书与视频、干净源码包。 |
-| `目录说明.md` | 项目总览，含完整背景与校验值。 |
+| `01_固件源码_Firmware Source/` | QMK source tree (3 submodules included, patch applied) + one-click build script `build_caps_white.sh`. No executables. |
+| `02_固件成品_Firmware Builds/` | Custom firmware + stock rollback firmware. |
+| `03_烧录工具_Flashing Tools/` | DFU detection and firmware self-check scripts. QMK Toolbox is available from the official link above. |
+| `04_文档_Documentation/` | Full walkthrough (10 chapters), quick guide, flashing checklist, build log. |
+| `05_VIA配置_VIA Config/` | Original VIA keymap and lighting configuration backup. |
+| `06_原厂资料_Stock Materials/` | Stock firmware dumps (MCU / RF / dongle), NuPhy manuals and videos, clean source zip. |
+| `目录说明.md` | Detailed Chinese overview with background and checksums. |
 
-## 技术实现
+## How it works
 
-改动点只有一处：`01_固件源码/qmk_firmware-nuphy-keyboards/keyboards/nuphy/halo75_v2/ansi/side.c` 第 388 / 393 行。锁 Caps Lock 时把侧边灯条设为白色常亮，解锁时恢复原灯效。
+There is exactly one code change: lines 388 / 393 of `01_固件源码_Firmware Source/qmk_firmware-nuphy-keyboards/keyboards/nuphy/halo75_v2/ansi/side.c`. When Caps Lock is locked, the side light bar is set to solid white; unlocking restores the original effect.
 
-重新编译的话运行 `01_固件源码/build_caps_white.sh`。注意本机原来的 QMK MSYS 已卸载，重编译需要先装回 QMK MSYS（约 4.7 GB）；只重新烧录则不需要，用 QMK Toolbox 即可。
+To rebuild, run `01_固件源码_Firmware Source/build_caps_white.sh`. Note: the original QMK MSYS installation on the author's machine was removed, so rebuilding requires reinstalling QMK MSYS (~4.7 GB); reflashing alone does not — QMK Toolbox is enough. The build script resolves all paths relative to itself, so it works from any clone location.
 
-## 固件校验值
+## Firmware checksums
 
-| 文件 | 大小 | SHA1 |
+| File | Size | SHA1 |
 |---|---|---|
 | `halo75v2_caps_white_side.bin` | 67,192 B | `009ab30fadafc0015d654cbb0932872a80bc81ea` |
 | `原厂回滚_v2.1.5.bin` | 73,276 B | `ae4e30576b6f669400a660b64613e7c3f73fbf6a` |
 
-两份固件的向量表一致：SP `0x20000400`，Reset `0x08000191`。
+Both images share the same vector table: SP `0x20000400`, Reset `0x08000191`.
 
-## 关于大文件
+## Large files
 
-QMK Toolbox 安装包（约 153.6 MiB）超过 GitHub 单文件 100 MB 的限制，因此**不在本仓库内**。请从官方 Releases 下载：[qmk/qmk_toolbox/releases/latest](https://github.com/qmk/qmk_toolbox/releases/latest)。
+The QMK Toolbox installer (~153.6 MiB) exceeds GitHub's 100 MB per-file limit and is **not** included in this repository. Download it from the official [QMK Toolbox Releases](https://github.com/qmk/qmk_toolbox/releases/latest) page.
